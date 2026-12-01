@@ -21,9 +21,59 @@ A Vampire Survivors inspired mobile game built from scratch in Unity.
 
 ## How to Play
 1. Download this repository
-2. Open in Unity 2021.3 or later
-3. Proceed to the `Main` scene in the `Assets/Scenes/Game` folder
+2. Open in Unity 6000.6.11f1 (Unity 6.6)
+3. Open `Assets/Scenes/Game/Main Menu.unity`
 4. Press play
+
+Choose **Start**, then **Select** on an owned character to enter `Level 1`.
+
+### Unity 6.6 upgrade
+
+The project uses Unity 6.6 packages, migrated sprite import settings, and the current
+Rigidbody2D `linearVelocity` / `linearDamping` APIs. TextMesh Pro Essential
+Resources are updated for uGUI 2.6 while preserving the project TMP Settings.
+`com.unity.pipeline` enables local Unity CLI control of the Editor.
+
+With the Editor open, check compilation and build a release with:
+
+```bash
+unity command console status --project-path .
+unity command build run --target StandaloneOSX --output-path Builds/Release/macOS/VampireSurvivorsClone.app --options '["DetailedBuildReport"]' --confirm true --project-path .
+unity command build status --project-path .
+```
+
+For WebGL, switch the active target first, then export the same two enabled scenes:
+
+```bash
+unity command build.target switch --target WebGL --confirm true --project-path .
+unity command build.target switch_status --project-path .
+unity command build run --target WebGL --output-path Builds/Release/WebGL --options '["DetailedBuildReport"]' --confirm true --project-path .
+unity command build status --project-path .
+```
+
+Wait for each target switch and build to finish before continuing. Serve the WebGL
+export over HTTP. Compressed `.gz` build files need `Content-Encoding: gzip` and
+the MIME type of the uncompressed file; WebAssembly files use `application/wasm`.
+Build output is ignored under `Builds/`.
+
+Verified on 2026-12-01 with Unity 6000.6.11f1:
+
+- Editor: main menu, character selection, Level 1, character movement, enemy spawning,
+  and combat ran without new Console errors. After the TMP resource update, the final
+  Editor Console had zero errors and no compilation failure.
+- macOS arm64 Mono release: Development disabled, zero build errors, one warning
+  about optional Apple App Info localization metadata. The player ran for 25 seconds
+  without logged errors. Both the app and its extracted ZIP passed strict codesign
+  verification; executable permissions were preserved.
+- WebGL IL2CPP release: Development disabled, zero build errors and five compiler or
+  toolchain warnings. The browser rendered the English menu, entered Level 1, accepted
+  keyboard movement, rendered combat and XP drops, advanced the timer, and resumed
+  gameplay after an ability upgrade. The browser Console had zero errors.
+
+Reports, browser screenshots, checksums, and release ZIPs are stored locally under
+`Builds/Release/`. Android, iOS, other desktop targets, and the Chinese locales were
+not validated in this upgrade.
+
 
 ### Controls
 - **Move**: Left Joystick/WASD/Arrow Keys
