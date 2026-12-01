@@ -38,6 +38,7 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -76,3 +77,14 @@ crashlytics-build.properties
 
 # OSX
 .DS_Store
+
+# Generated Addressables build state and linker data
+/Assets/AddressableAssetsData/OSX/
+/Assets/AddressableAssetsData/OSX.meta
+/Assets/AddressableAssetsData/WebGL/
+/Assets/AddressableAssetsData/WebGL.meta
+/Assets/AddressableAssetsData/link.xml
+/Assets/AddressableAssetsData/link.xml.meta
+
+# Generated Burst WebAssembly output
+/Data/
